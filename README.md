@@ -1,95 +1,93 @@
 <img src="https://cdn.prod.website-files.com/677c400686e724409a5a7409/6790ad949cf622dc8dcd9fe4_nextwork-logo-leather.svg" alt="NextWork" width="300" />
 
-# Build a Virtual Private Cloud
+# VPC Traffic Flow and Security
 
-**Project Link:** [View Project](http://learn.nextwork.org/projects/aws-networks-vpc)
+**Project Link:** [View Project](http://learn.nextwork.org/projects/aws-networks-security)
 
 **Author:** Juan Hernández  
 **Email:** juanm.h.t@outlook.com
 
 ---
 
-## Build a Virtual Private Cloud (VPC)
+## VPC Traffic Flow and Security
 
-![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-vpc_2facf927)
+![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-security_92b0b0b4)
 
 ---
 
 ## Introducing Today's Project!
 
-I'm doing this project to learn the core of AWS networking by creating my own Virtual Private Cloud (VPC) and to learn how to create a secure, isolated network environment in the cloud.
-
 ### What is Amazon VPC?
 
-It is a service that allows you to create a private, isolated virtual network in the AWS cloud. It is useful because it provides secure & customizable networking, enabling you to control your own IP address ranges, subnets, route tables, and sec. settings
+Amazon VPC is a virtual private cloud that lets you launch AWS resources in a logically isolated network. It is useful because it provides enhanced security, control over network configurations, and the ability to define custom routing.
 
-In today's project, I used Amazon VPC to build a virtual private cloud, which serves as the networking backbone for my AWS resources. I defined an IPv4 CIDR block to establish the IP address range for my VPC and created subnets within it. 
+### How I used Amazon VPC in this project
 
-### Personal reflection
+In today's project, I used Amazon VPC to build a virtual private cloud and understand traffic flow and security. I configured subnets, route tables, and security groups to manage network communication. 
 
-This project took me like an hour.
+### One thing I didn't expect in this project was...
 
-One thing I didn't expect in this project was that there was a VPC already set up  in my account.  
+One thing I didn't expect in this project was all the default settings that AWS sets up for us as users.
 
----
+### This project took me...
 
-## Virtual Private Clouds (VPCs)
-
-### What I did in this step
-
-In this step, I will access the VPC console in AWS in order to prepare my environment and making sure I have the necessary access to start building. 
-
-### How VPCs work
-
-VPCs are virtual networks in the cloud that allow you to securely launch and manage AWS resources in a private, isolated environment. 
-
-### Why there is a default VPC in AWS accounts
-
-There was already a default VPC in my account ever since my AWS account was created. This is because AWS automatically provisions a default VPC to provide a ready-to-use virtual network for launching resources. 
-
-![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-vpc_2facf927)
-
-### Defining IPv4 CIDR blocks
-
-To set up my VPC, I had to define an IPv4 CIDR block, which is a range of IP addresses used to identify a network. It follows a specific format, such as 10.0.0.0/16, where the number after the slash indicates the size of the network. 
+This project took me like one hour.
 
 ---
 
-## Subnets
+## Route tables
 
-### What I did in this step
+Route tables are components of an Amazon VPC that determine how network traffic is directed between subnets and internet gateways. They contain a set of rules, called routes, that specify where network traffic should be sent based on its destination.
 
-In this step, I will launch a subnet inside my VPC so I can start planning where different resources will live and operate.
+Because they define the paths for network traffic to reach the internet. Without a route table that includes a route to an internet gateway, instances in the subnet cannot communicate with external resources.
 
-### Creating and configuring subnets
-
-Subnets are smaller, isolated segments of a VPC's IP address range. There are already subnets existing in my account, one for every availability zone within the region I selected when I created the VPC.
-
-### Public vs private subnets
-
-Public subnets allow direct communication with the internet through an internet gateway, while private subnets are isolated and lack direct internet access. A subnet is classified as public only if it has a route to an internet gateway. 
-
-![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-vpc_157c4219)
-
-### Auto-assigning public IPv4 addresses
-
-Once I created my subnet, I enabled auto-assign public IPv4 addresses. This setting makes sure that instances launched in the subnet automatically receive a public IP address. 
+![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-security_0a07b191)
 
 ---
 
-## Internet gateways
+## Route destination and target
 
-### What I did in this step
+Routes are defined by their destination and target, which mean the destination specifies the range of IP addresses that the route applies to, while the target indicates where traffic should be sent. 
 
-In this step, I will connect my VPC to the internet using an Internet Gateway so my resources can communicate beyond my private space.
+The route in my route table that directed internet-bound traffic to my internet gateway had a destination of 0.0.0.0/0 and a target of the internet gateway. 
 
-### Setting up internet gateways
+![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-security_0a07b191)
 
-Internet gateways are components that enable communication between a VPC and the internet.
+---
 
-Attaching an internet gateway to a VPC means enabling communication between the VPC and the internet, allowing resources in public subnets to access external services and the web. If I missed this step, my public subnets would not have internet access.
+## Security groups
 
-![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-vpc_4ae90410)
+Security groups are virtual firewalls that control inbound and outbound traffic at the instance level in a VPC. They act as a barrier, allowing or denying traffic based on specific rules defined by the user. 
+
+### Inbound vs Outbound rules
+
+Inbound rules are settings that control which traffic is allowed to enter an instance from the internet or other resources. I configured an inbound rule that allows any IP address to access my resources. 
+
+Outbound rules are settings that control which traffic is allowed to leave an instance to enter the internet or other resources. By default, my security group's outbound rule allows all traffic. 
+
+![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-security_92b0b0b4)
+
+---
+
+## Network ACLs
+
+Network ACLs are virtual firewalls that control inbound and outbound traffic at the subnet level in a VPC. They act as an additional layer of security, allowing or denying traffic based on rules defined by the user.
+
+### Security groups vs. network ACLs
+
+The difference between a security group and a network ACL is that security groups control traffic at the instance level, while network ACLs control traffic at the subnet level. 
+
+---
+
+## Default vs Custom Network ACLs
+
+### Similar to security groups, network ACLs use inbound and outbound rules
+
+By default, a network ACL's inbound and outbound rules will allow all traffic. This means that unless specific rules are added to deny certain traffic, all incoming and outgoing traffic is permitted. 
+
+In contrast, a custom ACL’s inbound and outbound rules are automatically set to deny all traffic by default. This means that unless specific rules are added to allow certain traffic, all incoming and outgoing traffic is blocked. 
+
+![Image](http://learn.nextwork.org/thoughtful_azure_glamorous_nectarine/uploads/aws-networks-security_4faeb056)
 
 ---
 
